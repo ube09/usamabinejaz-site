@@ -78,7 +78,7 @@ function SectionHeader({ kicker, title, sub }: { kicker: string; title: React.Re
 export default function Landing() {
   usePageMeta(
     'About',
-    'AI/ML Engineer and Data Scientist in Karachi, Pakistan — 4+ years shipping GenAI, computer vision, and data systems in production. MS in AI & Data Science (Germany). Founder of UBE Labs.'
+    'AI/ML Engineer and Data Scientist in Karachi, Pakistan. 4+ years shipping GenAI, computer vision, geospatial and data systems in production. MS in AI & Data Science (Germany). Founder of UBE Labs.'
   )
 
   return (
@@ -99,8 +99,8 @@ export default function Landing() {
               </ScrollReveal>
               <ScrollReveal delay={0.3}>
                 <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-muted">
-                  4+ years shipping GenAI, computer vision, and data systems that hold up in
-                  production — from multi-agent email triage to ~97% mAP@50 wildlife detection.
+                  4+ years shipping GenAI, computer vision, geospatial and data systems that hold up in
+                  production, from multi-agent email triage to ~97% mAP@50 wildlife detection.
                   MS in AI & Data Science from Deggendorf Institute of Technology, Germany.
                 </p>
               </ScrollReveal>

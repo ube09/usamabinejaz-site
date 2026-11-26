@@ -4,4 +4,5 @@ export const techStack = [
   'React', 'React Native', 'PostgreSQL', 'BigQuery', 'AWS',
   'GCP', 'Pinecone', 'Airflow', 'PySpark', 'Docker',
   'Electron', 'Tailwind CSS', 'Prisma', 'Redis', 'Power BI',
+  'Supabase', 'DuckDB', 'Mapbox', 'Expo', 'Nginx',
 ]

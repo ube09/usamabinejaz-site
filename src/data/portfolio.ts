@@ -44,9 +44,9 @@ export const projects: PortfolioProject[] = [
     category: 'datasci',
     secondary: ['genai', 'dataeng', 'fullstack'],
     description:
-      'Location-aware perks platform: a crawler + LLM-extraction pipeline builds a deduplicated, geocoded deals catalogue, surfaced via a location-aware GPT assistant, merchant analytics with a privacy-preserving heatmap, and a 5-city consumer app.',
-    metric: 'Live on iOS & Android · 5 cities',
-    tech: ['LLM Extraction', 'OpenAI', 'Supabase', 'Postgres', 'React Native', 'Expo', 'Next.js'],
+      'Shows people the discounts their bank cards already unlock, on a map near them. A 15+ source crawler with LLM extraction builds a geocoded catalogue of ~20K offers in 7 cities, served through a mobile app with AI search and geofenced alerts, a bilingual merchant portal and an admin workspace.',
+    metric: 'Live on iOS & Android · 7 cities · ~20K offers',
+    tech: ['LLM Extraction', 'OpenAI', 'Groq', 'PostgreSQL', 'Supabase', 'React Native', 'Expo', 'Mapbox', 'Next.js', 'AWS Lightsail', 'Docker'],
     link: {
       type: 'external',
       href: 'https://play.google.com/store/apps/details?id=com.aigenix.perkmap&hl=en',
@@ -56,17 +56,31 @@ export const projects: PortfolioProject[] = [
     featured: true,
     year: '2026',
     client: 'AiGenix (employer product)',
+    caseStudy: {
+      challenge:
+        'Bank-card discounts in Pakistan and the Gulf are spread across dozens of bank pages, PDFs and deal apps, with no locations and no way to know which deals your own cards unlock nearby. AiGenix needed one trusted, located catalogue, with an app, a merchant portal and admin tools on top of it.',
+      approach:
+        'Built the data layer first. A crawler with 15+ source adapters (bank sites, PDFs, deal and voucher APIs) extracts offers with LLMs, then deduplicates, geocodes and classifies them, with per-city quality gates so every offer is located and linked to a branch. The Expo app shows them on a clustered Mapbox map filtered by the user\'s saved cards, with geofenced merchant alerts at 150 m and "Ask PerkMap" search, where the LLM only plans a JSON query and the server searches the real catalogue in radius tiers, so it cannot invent offers. A bilingual (EN/AR) merchant portal covers business verification, deals, campaigns and QR redemption, and a 30+ module admin workspace covers catalogue, push, referrals and analytics. Production runs on AWS (Docker, Nginx, self-hosted Supabase with Row-Level Security on every table), migrated from Render and a Singapore database with a tested rollback.',
+      results: [
+        { label: 'Cities', value: 7, suffix: '' },
+        { label: 'Offers in Catalogue', value: 20, suffix: 'K' },
+        { label: 'Crawler Sources', value: 15, suffix: '+' },
+        { label: 'API Routes', value: 78, suffix: '' },
+      ],
+      screenshots: [],
+      heroImage: '/images/portfolio/perkmap/cover.webp',
+    },
   },
   {
     id: 'genixdrive',
     title: 'GenixDrive — Connected-Car Telematics App',
-    kicker: 'Telematics & Driver Analytics',
+    kicker: 'Telematics, Driver Analytics & Mobile Reliability',
     category: 'fullstack',
     secondary: ['datasci'],
     description:
-      'Connected-car telematics app for Android and iOS: drive-score dashboards that compare each driver with others by country, region, and city, consent-scoped live-location sharing, and group drives with live ETAs.',
-    metric: 'Android & iOS · 124K-line Flutter codebase',
-    tech: ['Flutter', 'Dart', 'Socket.IO', 'Firebase', 'Google Maps API', 'fl_chart', 'REST (NestJS)', 'Codemagic CI'],
+      'Android and iOS telematics app with driver-score benchmarks, consent-based live location and group-drive ETAs. I led the Flutter rebuild and worked across analytics, native tracking reliability and mobile diagnostics.',
+    metric: 'Live on Android & iOS · 19 analytics queries aligned',
+    tech: ['Flutter', 'Dart', 'Kotlin', 'Swift', 'NestJS', 'PostgreSQL/PostGIS', 'Socket.IO', 'Firebase', 'Google Maps', 'WorkManager', 'Codemagic'],
     link: { type: 'case-study' },
     image: '/images/portfolio/genixdrive/cover.webp',
     featured: true,
@@ -74,14 +88,14 @@ export const projects: PortfolioProject[] = [
     client: 'AiGenix (employer product)',
     caseStudy: {
       challenge:
-        "GenixDrive, AiGenix's driving app, needed its next generation: a drive score people can act on, location sharing that respects consent, and group features that work in real time on both platforms.",
+        'GenixDrive needed to make trip and driver data understandable while keeping live location dependable across app restarts, background execution and patchy connectivity. Trips and live location came from two separate native tracking layers, so a phone could keep recording a trip even when live-location reporting had stopped, and Android foreground-service and battery rules added another layer of complexity.',
       approach:
-        'Led the Flutter rebuild for the 3.0 release, authoring over 80% of the changes; a collaborator built the NestJS/PostGIS backend against API contracts we defined together. Rebuilt the dashboard around the drive score with comparisons by country, region, and city, distance-bucket histograms, and driving-time distribution, then added consent-scoped live-location sharing, group drives with live ETAs over Socket.IO and Google Maps, a push-notification router for about 90 event types, and 480-plus tests on a Codemagic-to-TestFlight pipeline. Backend on AWS Lightsail; 3.0 is in pre-launch.',
+        'Led the Flutter rebuild and worked with the backend team on analytics and real-time contracts. Rebuilt the score and trip dashboards around consistent reporting windows, distance buckets, driving-time distributions and event definitions, and implemented NestJS fixes that aligned 19 analytics queries to common reporting windows and counted distracted-driving episodes once. Added consent-scoped location and trip sharing and group drives with real-time ETAs over Socket.IO and Google Maps. On Android, bounded parked GPS, recovered movement and made foreground-service shutdown safe; on iOS, added reconnect recovery for queued telemetry that keeps account ownership and original timestamps. Fixes were validated with Flutter and native tests, emulator probes and build checks. The app is live on Google Play and the App Store.',
       results: [
         { label: 'Screens', value: 91, suffix: '' },
         { label: 'Endpoints Integrated', value: 100, suffix: '+' },
         { label: 'Automated Tests', value: 480, suffix: '+' },
-        { label: 'Lines of Dart', value: 124, suffix: 'K' },
+        { label: 'Analytics Queries Aligned', value: 19, suffix: '' },
       ],
       screenshots: [
         '/images/portfolio/genixdrive/hero.webp',
@@ -374,6 +388,34 @@ export const projects: PortfolioProject[] = [
   },
 
   // ── Data Engineering ───────────────────────────────────────────
+  {
+    id: 'perkmap-gps',
+    title: 'PerkMap GPS Intelligence — Geospatial Footfall Analytics',
+    kicker: 'Geospatial Big Data',
+    category: 'dataeng',
+    secondary: ['datasci'],
+    description:
+      'Analytics engine over a large, confidential vehicle-telematics dataset: resumable batch import, ignition-based trip reconstruction, presence heatmaps and branch-radius analytics that show merchants how many vehicles pass near their stores, by hour, day and vehicle profile. Dataset details stay under NDA.',
+    metric: 'Full-day heatmaps from 30 s timeouts to ~5 s · exact counts',
+    tech: ['Python', 'PostgreSQL', 'DuckDB', 'Parquet', 'Cloudflare Tunnel', 'Leaflet', 'Next.js'],
+    link: { type: 'request' },
+    year: '2026',
+    client: 'AiGenix (employer product)',
+  },
+  {
+    id: 'perkmap-crawler',
+    title: 'Multi-Source Offers Crawler & LLM Extraction Pipeline',
+    kicker: 'Web Data Pipeline',
+    category: 'dataeng',
+    secondary: ['genai'],
+    description:
+      'Crawler with 15+ source adapters (bank sites, PDFs, deal and voucher APIs) across Pakistan, the UAE, Saudi Arabia and Chicago. LLM extraction and poster OCR turn messy promo pages into structured offers that are deduplicated, geocoded, linked to branches and classified, with checkpoints, cost tracking and per-city quality gates.',
+    metric: '~20K offers · ~7.5K locations · 7 cities',
+    tech: ['TypeScript', 'Node.js', 'OpenAI', 'Google Places API', 'Mapbox', 'PostgreSQL', 'Zod'],
+    link: { type: 'request' },
+    year: '2026',
+    client: 'AiGenix (employer product)',
+  },
   {
     id: 'data-infrastructure',
     title: 'Production Data Infrastructure & ETL',
