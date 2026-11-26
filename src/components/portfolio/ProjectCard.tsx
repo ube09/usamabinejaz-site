@@ -27,7 +27,10 @@ export default function ProjectCard({ project, variant = 'default' }: ProjectCar
   }
 
   // A request-type project with a written case study still gets a detail page
-  const hasCaseStudy = project.link.type === 'case-study' || (project.link.type === 'request' && Boolean(project.caseStudy))
+  // (an external-link project with a case study opens the case study; the external link lives on that page)
+  const hasCaseStudy =
+    project.link.type === 'case-study' ||
+    ((project.link.type === 'request' || project.link.type === 'external') && Boolean(project.caseStudy))
 
   const body = (
     <>
@@ -82,7 +85,7 @@ export default function ProjectCard({ project, variant = 'default' }: ProjectCar
           ))}
         </div>
 
-        {project.link.type === 'github' || project.link.type === 'external' ? (
+        {(project.link.type === 'github' || project.link.type === 'external') && !hasCaseStudy ? (
           <p className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: accent }}>
             {project.link.type === 'github' ? 'GitHub' : project.link.label ?? 'Visit'}
             <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5">↗</span>
@@ -111,7 +114,7 @@ export default function ProjectCard({ project, variant = 'default' }: ProjectCar
   )
   const interactiveClasses = 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral/70'
 
-  if ((project.link.type === 'github' || project.link.type === 'external') && project.link.href) {
+  if ((project.link.type === 'github' || project.link.type === 'external') && project.link.href && !hasCaseStudy) {
     return (
       <a
         href={project.link.href}

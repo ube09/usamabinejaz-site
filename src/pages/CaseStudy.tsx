@@ -172,12 +172,12 @@ function CaseStudyDetail({ project, next }: { project: CaseStudyProject; next?: 
           </Container>
         </section>
       ) : null}
-      {project.link.type === 'github' && project.link.href ? (
+      {(project.link.type === 'github' || project.link.type === 'external') && project.link.href ? (
         <section className="py-16">
           <Container>
             <ScrollReveal>
               <Button href={project.link.href} variant="outline">
-                View on GitHub
+                {project.link.type === 'github' ? 'View on GitHub' : `View on ${project.link.label ?? 'site'}`}
                 <ExternalLink size={14} className="ml-2" />
               </Button>
             </ScrollReveal>
